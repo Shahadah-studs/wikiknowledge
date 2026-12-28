@@ -45,11 +45,10 @@ const topTopics = allTopics.slice(0, 8);
             {topic} <span class="pill-count">{count}</span>
           </a>
         ))}
-        {allTopics.length > 8 && (
-          <a href={`${base}/topics`} class="topic-pill view-all-pill">
-            View all {allTopics.length} topics →
-          </a>
-        )}
+     <a href={`${base}/topics`} class="topic-pill view-all-pill">
+  All {allTopics.length} topics →
+</a>
+
       </div>
     </div>
   </section>
