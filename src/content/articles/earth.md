@@ -14,7 +14,7 @@ infobox:
 
 ## Overview
 
-**Earth** is the largest of the four terrestrial planets in the [Solar System](/article/solar-system). Its liquid water oceans, protective magnetic field, and nitrogen-oxygen atmosphere sustain millions of known species across diverse land and marine ecosystems.
+**Earth** is the largest of the four terrestrial planets in the **Solar System**. Its liquid water oceans, protective magnetic field, and nitrogen-oxygen atmosphere sustain millions of known species across diverse land and marine ecosystems.
 
 ## Structure and Atmosphere
 
