@@ -1,0 +1,213 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const articles = await getCollection('articles');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title="404 — Article Not Found">
+  <div class="container not-found-wrap">
+    <div class="error-badge">Error 404 • Missing Entry</div>
+    <h1>WikiKnowledge does not have an article with this exact name.</h1>
+    <p class="error-desc">
+      The link you followed may be outdated, misspelled, or the article hasn't been written yet. Search our encyclopedia below to find what you're looking for:
+    </p>
+
+    <div class="search-box">
+      <input
+        type="search"
+        id="search-404"
+        placeholder="Search existing articles..."
+        autocomplete="off"
+      />
+      <div id="results-404" class="search-dropdown hidden"></div>
+    </div>
+
+    <div class="error-actions">
+      <a href={`${base}/`} class="primary-btn">← Return to Home</a>
+      <a href={`${base}/article/wikiknowledge`} class="secondary-btn">Learn How to Add Articles</a>
+    </div>
+  </div>
+
+  <script
+    is:inline
+    define:vars={{
+      searchIndex: articles.map((a) => ({
+        title: a.data.title,
+        summary: a.data.summary,
+        topics: a.data.topics.join(', '),
+        url: `${base}/article/${a.id}`,
+      })),
+    }}
+  >
+    const input = document.getElementById('search-404');
+    const dropdown = document.getElementById('results-404');
+
+    input?.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      if (!q) {
+        dropdown.classList.add('hidden');
+        return;
+      }
+
+      const matches = searchIndex.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.topics.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        dropdown.innerHTML = `<div class="search-empty">No articles found matching "${q}"</div>`;
+      } else {
+        dropdown.innerHTML = matches
+          .map(
+            (m) => `
+            <a href="${m.url}" class="search-item">
+              <div class="search-item-title">${m.title}</div>
+              <div class="search-item-meta">${m.topics} — ${m.summary.slice(0, 75)}...</div>
+            </a>
+          `
+          )
+          .join('');
+      }
+      dropdown.classList.remove('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-box')) dropdown?.classList.add('hidden');
+    });
+  </script>
+
+  <style>
+    .not-found-wrap {
+      max-width: 680px;
+      text-align: center;
+      padding: 5rem 1.25rem 3rem;
+    }
+
+    .error-badge {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .not-found-wrap h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.5vw, 2.65rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .error-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+    }
+
+    #search-404 {
+      width: 100%;
+      padding: 0.9rem 1.15rem;
+      font-size: 1rem;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      outline: none;
+    }
+
+    #search-404:focus {
+      border-color: var(--accent);
+    }
+
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+      text-align: left;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    :global(.search-item) {
+      display: block;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none !important;
+    }
+
+    :global(.search-item:hover) {
+      background: var(--bg-subtle);
+    }
+
+    :global(.search-item-title) {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    :global(.search-item-meta) {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    :global(.search-empty) {
+      padding: 1rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none !important;
+    }
+
+    .secondary-btn {
+      background: var(--bg-subtle);
+      color: var(--text) !important;
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none !important;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--accent);
+    }
+  </style>
+</BaseLayout>
