@@ -1,0 +1,199 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'WikiKnowledge — The Open, Modern Encyclopedia' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | WikiKnowledge</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      const theme = localStorage.getItem('wk-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    </script>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href={`${base}/`} class="brand">
+          <span class="brand-icon">W</span>
+          <span class="brand-text">Wiki<strong>Knowledge</strong></span>
+        </a>
+        <div class="nav-actions">
+          <a href={`${base}/article/wikiknowledge`} class="nav-link">About</a>
+          <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">🌓</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p><strong>WikiKnowledge</strong> — Open-source modern knowledge base built with Astro.</p>
+        <p class="footer-sub">Add articles anytime via Markdown in <code>src/content/articles/</code>.</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('wk-theme', next);
+      });
+    </script>
+
+    <style is:global>
+      :root {
+        --bg: #ffffff;
+        --bg-subtle: #f8fafc;
+        --bg-card: #ffffff;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --border: #e2e8f0;
+        --accent: #2563eb;
+        --accent-soft: #eff6ff;
+        --font-sans: 'Inter', -apple-system, sans-serif;
+        --font-serif: 'Newsreader', Georgia, serif;
+      }
+
+      [data-theme='dark'] {
+        --bg: #0b0f19;
+        --bg-subtle: #111827;
+        --bg-card: #161f32;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #60a5fa;
+        --accent-soft: #1e293b;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        line-height: 1.65;
+        transition: background 0.2s, color 0.2s;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(8px);
+      }
+
+      .nav-inner {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        color: var(--text);
+        font-size: 1.25rem;
+        text-decoration: none !important;
+      }
+
+      .brand-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        font-family: var(--font-serif);
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+
+      .brand-text {
+        font-family: var(--font-serif);
+        letter-spacing: -0.02em;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .nav-link {
+        color: var(--text-muted);
+        font-weight: 500;
+        font-size: 0.95rem;
+      }
+
+      .theme-btn {
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.4rem 0.65rem;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .footer {
+        margin-top: 5rem;
+        border-top: 1px solid var(--border);
+        background: var(--bg-subtle);
+        padding: 2.5rem 0;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+    </style>
+  </body>
+</html>
