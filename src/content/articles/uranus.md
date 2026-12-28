@@ -14,7 +14,7 @@ infobox:
 
 ## Overview
 
-**Uranus** is the seventh planet from the Sun in the [Solar System](./article/solar-system). Classified as an **ice giant** alongside [Neptune](./article/neptune), its interior contains a dense fluid mantle of water, ammonia, and methane ices surrounding a small rocky core.
+**Uranus** is the seventh planet from the Sun in the [Solar System](/wikiknowledge/article/solar-system). Classified as an **ice giant** alongside [Neptune](/wikiknowledge/article/neptune), its interior contains a dense fluid mantle of water, ammonia, and methane ices surrounding a small rocky core.
 
 ## Sideways Rotation and Color
 
