@@ -14,7 +14,7 @@ infobox:
 
 ## Overview
 
-**Venus** is nearly identical to [Earth](/article/earth) in size, mass, and rocky composition, earning it the nickname "Earth's twin." Beneath its reflective cloud deck, however, Venus is an extreme world with crushing atmospheric pressure 92 times greater than Earth's sea level.
+**Venus** is nearly identical to [Earth](./article/earth) in size, mass, and rocky composition, earning it the nickname "Earth's twin." Beneath its reflective cloud deck, however, Venus is an extreme world with crushing atmospheric pressure 92 times greater than Earth's sea level.
 
 ## Extreme Atmosphere and Retrograde Spin
 
