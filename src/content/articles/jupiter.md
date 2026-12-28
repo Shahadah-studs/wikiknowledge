@@ -14,7 +14,7 @@ infobox:
 
 ## Overview
 
-**Jupiter** is the largest planet in the **Solar System**, composed primarily of hydrogen and helium. Despite its immense size—more than 11 times wider than [Earth](/article/earth)—Jupiter spins faster than any other planet, completing a full rotation in under ten hours.
+**Jupiter** is the largest planet in the **Solar System**, composed primarily of hydrogen and helium. Despite its immense size—more than 11 times wider than [Earth](/wikiknowledge/article/earth)—Jupiter spins faster than any other planet, completing a full rotation in under ten hours.
 
 ## Atmosphere and the Great Red Spot
 
