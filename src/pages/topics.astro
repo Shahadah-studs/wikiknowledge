@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const articles = await getCollection('articles');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const slugify = (text: string) =>
+  text.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+const topicCounts = new Map<string, number>();
+articles.forEach((article) => {
+  article.data.topics.forEach((topic) => {
+    topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
+  });
+});
+
+const sortedTopics = Array.from(topicCounts.entries()).sort((a, b) =>
+  a[0].localeCompare(b[0])
+);
+---
+
+<BaseLayout title="All Topics">
+  <div class="container topics-directory">
+    <div class="dir-header">
+      <a href={`${base}/`} class="back-link">← Back to Home</a>
+      <h1>All Encyclopedia Topics</h1>
+      <p>Browse all {sortedTopics.length} subject categories across WikiKnowledge.</p>
+    </div>
+
+    <div class="topics-grid">
+      {sortedTopics.map(([topic, count]) => (
+        <a href={`${base}/topic/${slugify(topic)}`} class="topic-card">
+          <span class="topic-name">{topic}</span>
+          <span class="topic-badge">
+            {count} {count === 1 ? 'article' : 'articles'}
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <style>
+    .topics-directory {
+      max-width: 960px;
+      padding-top: 3rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .dir-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .dir-header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.65rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .dir-header p {
+      color: var(--text-muted);
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .topic-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.15rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      text-decoration: none !important;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .topic-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .topic-name {
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .topic-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+  </style>
+</BaseLayout>
