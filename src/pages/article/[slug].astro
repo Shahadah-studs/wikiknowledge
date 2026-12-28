@@ -235,6 +235,13 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
       border-radius: 4px;
       font-size: 0.9em;
     }
+/* Sticky Right Sidebar on Desktop */
+.infobox-sidebar {
+  position: sticky;
+  top: 88px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+}
 
     .infobox {
       background: var(--bg-subtle);
