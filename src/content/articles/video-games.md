@@ -23,7 +23,7 @@ infobox:
 
 ## Popular Game Genres
 
-1. **Sandbox & Survival:** Open-ended worlds where players gather resources, craft tools, and build structures freely, exemplified by [Minecraft](/article/minecraft).
-2. **Platformers:** Games focused on timing jumps across suspended platforms and obstacles, popularized by franchises like [Super Mario](/article/super-mario).
+1. **Sandbox & Survival:** Open-ended worlds where players gather resources, craft tools, and build structures freely, exemplified by [Minecraft](/wikiknowledge/article/minecraft).
+2. **Platformers:** Games focused on timing jumps across suspended platforms and obstacles, popularized by franchises like [Super Mario](/wikiknowledge/article/super-mario).
 3. **Role-Playing Games (RPGs):** Story-driven adventures featuring character progression, quests, and tactical combat.
-4. **Puzzle & Strategy:** Games emphasizing logic, spatial reasoning, and resource planning, such as [Tetris](/article/tetris).
+4. **Puzzle & Strategy:** Games emphasizing logic, spatial reasoning, and resource planning, such as [Tetris](/wikiknowledge/article/tetris).
