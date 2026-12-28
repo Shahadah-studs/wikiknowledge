@@ -1,0 +1,361 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const articles = await getCollection('articles');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const slugify = (text: string) =>
+  text.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+
+const topicCounts = new Map<string, number>();
+articles.forEach((article) => {
+  article.data.topics.forEach((topic) => {
+    topicCounts.set(topic, (topicCounts.get(topic) || 0) + 1);
+  });
+});
+
+const allTopics = Array.from(topicCounts.entries()).sort((a, b) => b[1] - a[1]);
+---
+
+<BaseLayout title="Home">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="badge">Open-Source Encyclopedia • {articles.length} Articles</div>
+      <h1 class="hero-title">WikiKnowledge</h1>
+      <p class="hero-subtitle">
+        Fast, distraction-free, human-curated knowledge. Search any article or browse by topic below.
+      </p>
+
+      <div class="search-box">
+        <input
+          type="search"
+          id="wiki-search"
+          placeholder="Search articles, topics, or keywords..."
+          autocomplete="off"
+        />
+        <div id="search-results" class="search-dropdown hidden"></div>
+      </div>
+
+      <div class="topic-pills">
+        <span class="pill-label">Explore Topics:</span>
+        {allTopics.map(([topic, count]) => (
+          <a href={`${base}/topic/${slugify(topic)}`} class="topic-pill">
+            {topic} <span class="pill-count">{count}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container directory-section">
+    <div class="section-header">
+      <h2>Featured & Recent Articles</h2>
+      <p>Click any entry to read the full encyclopedia article.</p>
+    </div>
+
+    <div class="article-grid">
+      {articles.map((article) => (
+        <article class="article-card">
+          <div class="card-topics">
+            {article.data.topics.map((topic) => (
+              <a href={`${base}/topic/${slugify(topic)}`} class="mini-tag">
+                {topic}
+              </a>
+            ))}
+          </div>
+          <h3>
+            <a href={`${base}/article/${article.id}`}>{article.data.title}</a>
+          </h3>
+          <p class="card-summary">{article.data.summary}</p>
+          <div class="card-footer">
+            <span>Updated {article.data.lastUpdated}</span>
+            <a href={`${base}/article/${article.id}`} class="read-more">Read article →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script
+    is:inline
+    define:vars={{
+      searchIndex: articles.map((a) => ({
+        title: a.data.title,
+        summary: a.data.summary,
+        topics: a.data.topics.join(', '),
+        url: `${base}/article/${a.id}`,
+      })),
+    }}
+  >
+    const input = document.getElementById('wiki-search');
+    const dropdown = document.getElementById('search-results');
+
+    input?.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      if (!q) {
+        dropdown.classList.add('hidden');
+        return;
+      }
+
+      const matches = searchIndex.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.topics.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        dropdown.innerHTML = `<div class="search-empty">No articles found matching "${q}"</div>`;
+      } else {
+        dropdown.innerHTML = matches
+          .map(
+            (m) => `
+            <a href="${m.url}" class="search-item">
+              <div class="search-item-title">${m.title}</div>
+              <div class="search-item-meta">${m.topics} — ${m.summary.slice(0, 85)}...</div>
+            </a>
+          `
+          )
+          .join('');
+      }
+      dropdown.classList.remove('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-box')) dropdown?.classList.add('hidden');
+    });
+  </script>
+
+  <style>
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    #wiki-search {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      font-size: 1.05rem;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      outline: none;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    #wiki-search:focus {
+      border-color: var(--accent);
+    }
+
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      text-align: left;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    :global(.search-item) {
+      display: block;
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none !important;
+    }
+
+    :global(.search-item:hover) {
+      background: var(--bg-subtle);
+    }
+
+    :global(.search-item-title) {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    :global(.search-item-meta) {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    :global(.search-empty) {
+      padding: 1rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none !important;
+    }
+
+    .topic-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pill-count {
+      background: var(--bg-subtle);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .directory-section {
+      padding-top: 3.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .article-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mini-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 6px;
+    }
+
+    .article-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .article-card h3 a {
+      color: var(--text);
+    }
+
+    .card-summary {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      flex-grow: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .read-more {
+      font-weight: 600;
+    }
+  </style>
+</BaseLayout>
