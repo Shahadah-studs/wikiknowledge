@@ -14,7 +14,7 @@ infobox:
 
 ## Overview
 
-**Mars** is the second-smallest planet in the [Solar System](/article/solar-system) and the outermost of the rocky terrestrial worlds. Its reddish-orange appearance comes from iron oxide (rust) covering its dusty surface.
+**Mars** is the second-smallest planet in the **Solar System**, and the outermost of the rocky terrestrial worlds. Its reddish-orange appearance comes from iron oxide (rust) covering its dusty surface.
 
 ## Geography and Climate
 
