@@ -14,7 +14,7 @@ infobox:
 
 ## Overview
 
-**The Sun** is the central star of the [Solar System](/article/solar-system), accounting for 99.86% of the entire system's total mass. Located roughly 149.6 million kilometers (1 Astronomical Unit) from [Earth](/article/earth), sunlight takes approximately 8 minutes and 20 seconds to reach our planet.
+**The Sun** is the central star of the [Solar System](./article/solar-system), accounting for 99.86% of the entire system's total mass. Located roughly 149.6 million kilometers (1 Astronomical Unit) from [Earth](./article/earth), sunlight takes approximately 8 minutes and 20 seconds to reach our planet.
 
 ## Structure and Energy
 
