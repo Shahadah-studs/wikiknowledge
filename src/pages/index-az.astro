@@ -1,0 +1,240 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const articles = await getCollection('articles');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const sortedArticles = [...articles].sort((a, b) =>
+  a.data.title.localeCompare(b.data.title, undefined, { sensitivity: 'base' })
+);
+
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const grouped = new Map<string, typeof sortedArticles>();
+
+sortedArticles.forEach((article) => {
+  const firstChar = article.data.title.trim().charAt(0).toUpperCase();
+  const letter = /[A-Z]/.test(firstChar) ? firstChar : '#';
+  if (!grouped.has(letter)) grouped.set(letter, []);
+  grouped.get(letter)!.push(article);
+});
+
+const activeLetters = Array.from(grouped.keys()).sort();
+---
+
+<BaseLayout title="A–Z Encyclopedia Index">
+  <div class="container az-page">
+    <header class="az-header">
+      <a href={`${base}/`} class="back-link">← Back to Home</a>
+      <h1>A–Z Encyclopedia Index</h1>
+      <p>Complete alphabetical directory of all {articles.length} WikiKnowledge entries.</p>
+
+      <!-- Alphabet Jump Bar -->
+      <nav class="alpha-bar" aria-label="Alphabetical Jump Navigation">
+        {alphabet.map((letter) =>
+          grouped.has(letter) ? (
+            <a href={`#letter-${letter}`} class="alpha-link active">
+              {letter}
+            </a>
+          ) : (
+            <span class="alpha-link disabled">{letter}</span>
+          )
+        )}
+        {grouped.has('#') && (
+          <a href="#letter-#" class="alpha-link active">
+            #
+          </a>
+        )}
+      </nav>
+    </header>
+
+    <div class="az-groups">
+      {activeLetters.map((letter) => (
+        <section id={`letter-${letter}`} class="letter-section">
+          <div class="letter-badge">{letter}</div>
+          <div class="letter-entries">
+            {grouped.get(letter)!.map((article) => (
+              <a href={`${base}/article/${article.id}`} class="az-entry">
+                <div class="entry-main">
+                  <h2>{article.data.title}</h2>
+                  <p>{article.data.summary}</p>
+                </div>
+                <div class="entry-topics">
+                  {article.data.topics.map((t) => (
+                    <span class="entry-tag">{t}</span>
+                  ))}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <style>
+    .az-page {
+      max-width: 960px;
+      padding-top: 2.75rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .az-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .az-header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .az-header p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .alpha-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .alpha-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      text-decoration: none !important;
+    }
+
+    .alpha-link.active {
+      background: var(--bg-card);
+      color: var(--accent);
+    }
+
+    .alpha-link.active:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .alpha-link.disabled {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .az-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .letter-section {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 1.25rem;
+      scroll-margin-top: 84px;
+    }
+
+    .letter-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .az-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1.15rem 1.35rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      text-decoration: none !important;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .az-entry:hover {
+      border-color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .entry-main h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .entry-main p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .entry-topics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.35rem;
+      flex-shrink: 0;
+      max-width: 200px;
+    }
+
+    .entry-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) {
+      .letter-section {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+      .az-entry {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .entry-topics {
+        justify-content: flex-start;
+        max-width: 100%;
+      }
+    }
+  </style>
+</BaseLayout>
