@@ -14,7 +14,7 @@ infobox:
 
 ## Overview
 
-**Neptune** is the eighth and most distant planet in the [Solar System](/article/solar-system), orbiting more than 30 times farther from the Sun than [Earth](/article/earth). It was the first planet discovered through mathematical predictions in 1846 before being directly observed through a telescope.
+**Neptune** is the eighth and most distant planet in the [Solar System](./article/solar-system), orbiting more than 30 times farther from the Sun than [Earth](./article/earth). It was the first planet discovered through mathematical predictions in 1846 before being directly observed through a telescope.
 
 ## Supersonic Winds and Triton
 
