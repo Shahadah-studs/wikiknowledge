@@ -16,6 +16,7 @@ articles.forEach((article) => {
 });
 
 const allTopics = Array.from(topicCounts.entries()).sort((a, b) => b[1] - a[1]);
+const topTopics = allTopics.slice(0, 8);
 ---
 
 <BaseLayout title="Home">
@@ -39,11 +40,16 @@ const allTopics = Array.from(topicCounts.entries()).sort((a, b) => b[1] - a[1]);
 
       <div class="topic-pills">
         <span class="pill-label">Explore Topics:</span>
-        {allTopics.map(([topic, count]) => (
+        {topTopics.map(([topic, count]) => (
           <a href={`${base}/topic/${slugify(topic)}`} class="topic-pill">
             {topic} <span class="pill-count">{count}</span>
           </a>
         ))}
+        {allTopics.length > 8 && (
+          <a href={`${base}/topics`} class="topic-pill view-all-pill">
+            View all {allTopics.length} topics →
+          </a>
+        )}
       </div>
     </div>
   </section>
@@ -263,6 +269,13 @@ const allTopics = Array.from(topicCounts.entries()).sort((a, b) => b[1] - a[1]);
     .topic-pill:hover {
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    .view-all-pill {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .pill-count {
