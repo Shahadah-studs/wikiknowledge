@@ -14,7 +14,7 @@ infobox:
 
 ## Overview
 
-**The Moon** is [Earth](/article/earth)'s sole natural satellite and the brightest object in the night sky. Because it is **tidally locked** to Earth, the Moon rotates on its axis in the exact same time it takes to complete one orbit, keeping the same hemisphere facing Earth at all times.
+**The Moon** is [Earth](./article/earth)'s sole natural satellite and the brightest object in the night sky. Because it is **tidally locked** to Earth, the Moon rotates on its axis in the exact same time it takes to complete one orbit, keeping the same hemisphere facing Earth at all times.
 
 ## Lunar Features and Exploration
 
