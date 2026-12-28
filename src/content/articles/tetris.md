@@ -14,7 +14,7 @@ infobox:
 
 ## Overview
 
-**Tetris** is a tile-matching puzzle [video game](/article/video-games) designed by Soviet software engineer **Alexey Pajitnov** in 1984. The name combines the Greek numerical prefix *tetra-* (meaning "four," because every game piece contains four square blocks) with *tennis*, Pajitnov's favorite sport.
+**Tetris** is a tile-matching puzzle [video game](/wikiknowledge/article/video-games) designed by Soviet software engineer **Alexey Pajitnov** in 1984. The name combines the Greek numerical prefix *tetra-* (meaning "four," because every game piece contains four square blocks) with *tennis*, Pajitnov's favorite sport.
 
 ## Gameplay Mechanics
 
