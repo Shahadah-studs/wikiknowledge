@@ -13,7 +13,7 @@ infobox:
 
 ## Overview
 
-A **game engine** is a reusable software suite that handles the complex technical systems required to run [video games](/article/video-games). Rather than writing code from scratch to draw pixels, calculate gravity, or play sound effects for every new project, developers build their games on top of an engine.
+A **game engine** is a reusable software suite that handles the complex technical systems required to run [video games](/wikiknowledge/article/video-games). Rather than writing code from scratch to draw pixels, calculate gravity, or play sound effects for every new project, developers build their games on top of an engine.
 
 ## Core Subsystems
 
