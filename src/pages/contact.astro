@@ -1,0 +1,295 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const contactEmail = 'wikiknowledge@shselite.dynv6.net';
+---
+
+<BaseLayout
+  title="Contact & Contribute"
+  description="Get in touch with the WikiKnowledge editorial team at Shahadah Studios Elite."
+>
+  <div class="container contact-page">
+    <header class="contact-header">
+      <a href={`${base}/`} class="back-link">← Back to Home</a>
+      <div class="contact-badge">Shahadah Studios Elite • Editorial Desk</div>
+      <h1>Contact WikiKnowledge</h1>
+      <p class="contact-lead">
+        Have a new encyclopedia article to submit, spotted a factual typo, or want to reach out to the WikiKnowledge team? Send us an email anytime.
+      </p>
+    </header>
+
+    <!-- Primary Email Card with Copy Button -->
+    <section class="email-hero-card">
+      <div class="email-info">
+        <span class="email-label">Official Editorial & Support Email</span>
+        <a href={`mailto:${contactEmail}`} class="email-address">{contactEmail}</a>
+      </div>
+      <div class="email-actions">
+        <a href={`mailto:${contactEmail}?subject=WikiKnowledge%20Inquiry`} class="primary-btn">
+          ✉️ Send Email
+        </a>
+        <button type="button" id="copy-email-btn" class="secondary-btn" data-email={contactEmail}>
+          📋 Copy Address
+        </button>
+      </div>
+    </section>
+
+    <!-- 3 Quick Contact Categories -->
+    <section class="reasons-grid">
+      <div class="reason-card">
+        <div class="reason-icon">📝</div>
+        <h2>Submit a New Article</h2>
+        <p>
+          Want to see a topic covered on WikiKnowledge? Email us your draft or topic request and we will review and publish it.
+        </p>
+        <a
+          href={`mailto:${contactEmail}?subject=New%20Article%20Submission%20—%20WikiKnowledge&body=Article%20Title%3A%0ATopics%3A%0ASummary%3A%0A%0AContent%3A%0A`}
+          class="reason-link"
+        >
+          Submit an article →
+        </a>
+      </div>
+
+      <div class="reason-card">
+        <div class="reason-icon">🛠️</div>
+        <h2>Report an Error or Broken Link</h2>
+        <p>
+          Found outdated information, a spelling mistake, or a broken link on any page? Let us know so we can fix it fast.
+        </p>
+        <a
+          href={`mailto:${contactEmail}?subject=Correction%20/%20Bug%20Report%20—%20WikiKnowledge&body=Article%20URL%3A%0AIssue%20Description%3A%0A`}
+          class="reason-link"
+        >
+          Report a correction →
+        </a>
+      </div>
+
+      <div class="reason-card">
+        <div class="reason-icon">💬</div>
+        <h2>General Inquiries & Feedback</h2>
+        <p>
+          Questions about WikiKnowledge, partnerships, or feedback for Shahadah Studios Elite? Reach out directly.
+        </p>
+        <a
+          href={`mailto:${contactEmail}?subject=General%20Feedback%20—%20WikiKnowledge`}
+          class="reason-link"
+        >
+          Say hello →
+        </a>
+      </div>
+    </section>
+
+    <!-- Editorial Guidelines Box -->
+    <section class="guidelines-box">
+      <h2>Article Submission Tips</h2>
+      <ul>
+        <li><strong>Neutral & Factual Tone:</strong> Write clear, encyclopedia-style summaries backed by verifiable facts.</li>
+        <li><strong>Include Key Facts:</strong> If submitting a new entry, list 3–5 quick facts (dates, creators, categories) for the right-hand Infobox.</li>
+        <li><strong>Response Time:</strong> Messages sent to <code>{contactEmail}</code> are reviewed by the Shahadah Studios Elite team.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script is:inline>
+    const copyBtn = document.getElementById('copy-email-btn');
+    copyBtn?.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email');
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        const original = copyBtn.textContent;
+        copyBtn.textContent = '✅ Copied!';
+        setTimeout(() => {
+          copyBtn.textContent = original;
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  </script>
+
+  <style>
+    .contact-page {
+      max-width: 960px;
+      padding-top: 2.75rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .contact-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-badge {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    .contact-header h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+
+    .contact-lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    .email-hero-card {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.65rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .email-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .email-address {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 3vw, 1.7rem);
+      font-weight: 700;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .email-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent);
+      color: #fff !important;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none !important;
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .reason-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+    }
+
+    .reason-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .reason-card h2 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .reason-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      flex-grow: 1;
+      margin-bottom: 1rem;
+    }
+
+    .reason-link {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .guidelines-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .guidelines-box h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .guidelines-box ul {
+      margin-left: 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .guidelines-box li {
+      margin-bottom: 0.45rem;
+    }
+
+    .guidelines-box code {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+  </style>
+</BaseLayout>
