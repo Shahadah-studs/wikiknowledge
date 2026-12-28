@@ -14,7 +14,7 @@ infobox:
 
 ## Overview
 
-**Mercury** is the innermost and smallest of the eight planets in the [Solar System](/article/solar-system), only slightly larger than [Earth](/article/earth)'s Moon. Because it orbits closer to the Sun than any other planet, it travels through space faster than any other world at nearly 47 kilometers per second.
+**Mercury** is the innermost and smallest of the eight planets in the [Solar System](./article/solar-system), only slightly larger than [Earth](./article/earth)'s Moon. Because it orbits closer to the Sun than any other planet, it travels through space faster than any other world at nearly 47 kilometers per second.
 
 ## Surface and Temperature Extremes
 
