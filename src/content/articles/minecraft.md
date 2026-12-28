@@ -15,7 +15,7 @@ infobox:
 
 ## Overview
 
-**Minecraft** is a sandbox [video game](/article/video-games) set in an expansive world composed entirely of three-dimensional textured blocks (voxels). With over 300 million copies sold across consoles, PC, and mobile devices, it is the best-selling video game of all time.
+**Minecraft** is a sandbox [video game](/wikiknowledge/article/video-games) set in an expansive world composed entirely of three-dimensional textured blocks (voxels). With over 300 million copies sold across consoles, PC, and mobile devices, it is the best-selling video game of all time.
 
 ## Core Game Modes
 
