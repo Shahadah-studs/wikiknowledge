@@ -15,6 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title} | WikiKnowledge</title>
     <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="preconnect" href="https://googleapis.com" />
     <link rel="preconnect" href="https://gstatic.com" crossorigin />
     <link
@@ -22,7 +23,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       rel="stylesheet"
     />
     <script is:inline>
-      const theme = localStorage.getItem('wk-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const theme =
+        localStorage.getItem('wk-theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
     </script>
   </head>
@@ -34,6 +37,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="brand-text">Wiki<strong>Knowledge</strong></span>
         </a>
         <div class="nav-actions">
+          <a href={`${base}/`} class="nav-link">Explore</a>
           <a href={`${base}/article/wikiknowledge`} class="nav-link">About</a>
           <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">🌓</button>
         </div>
@@ -91,6 +95,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         padding: 0;
       }
 
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
       body {
         background: var(--bg);
         color: var(--text);
@@ -111,7 +121,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       .container {
         max-width: 1240px;
         margin: 0 auto;
-        padding: 0 1.5rem;
+        padding: 0 1.25rem;
       }
 
       .navbar {
@@ -120,7 +130,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         z-index: 50;
         background: var(--bg);
         border-bottom: 1px solid var(--border);
-        backdrop-filter: blur(8px);
       }
 
       .nav-inner {
@@ -128,14 +137,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 0.75rem;
       }
 
       .brand {
         display: flex;
         align-items: center;
-        gap: 0.65rem;
+        gap: 0.6rem;
         color: var(--text);
-        font-size: 1.25rem;
+        font-size: 1.2rem;
         text-decoration: none !important;
       }
 
@@ -143,14 +153,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
         border-radius: 8px;
         background: var(--accent);
         color: #fff;
         font-family: var(--font-serif);
         font-weight: 700;
-        font-size: 1.3rem;
+        font-size: 1.25rem;
+        flex-shrink: 0;
       }
 
       .brand-text {
@@ -161,7 +172,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       .nav-actions {
         display: flex;
         align-items: center;
-        gap: 1.25rem;
+        gap: 1rem;
       }
 
       .nav-link {
@@ -174,16 +185,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         background: var(--bg-subtle);
         border: 1px solid var(--border);
         border-radius: 8px;
-        padding: 0.4rem 0.65rem;
+        padding: 0.4rem 0.6rem;
         cursor: pointer;
         font-size: 1rem;
       }
 
       .footer {
-        margin-top: 5rem;
+        margin-top: 4rem;
         border-top: 1px solid var(--border);
         background: var(--bg-subtle);
-        padding: 2.5rem 0;
+        padding: 2rem 0;
         color: var(--text-muted);
         font-size: 0.9rem;
       }
@@ -192,7 +203,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
-        gap: 1rem;
+        gap: 0.75rem;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 0 1rem;
+        }
+        .nav-actions {
+          gap: 0.75rem;
+        }
+        .nav-link {
+          font-size: 0.88rem;
+        }
       }
     </style>
   </body>
