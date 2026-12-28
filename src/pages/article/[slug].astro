@@ -115,12 +115,15 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
       align-items: start;
     }
 
-    .sticky-box {
-      position: sticky;
-      top: 88px;
-      border-right: 1px solid var(--border);
-      padding-right: 1rem;
-    }
+  .sticky-box {
+  position: sticky;
+  top: 88px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  padding-right: 1rem;
+}
+
 
     .toc-title {
       font-weight: 700;
