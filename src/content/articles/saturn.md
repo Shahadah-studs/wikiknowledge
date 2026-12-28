@@ -14,7 +14,7 @@ infobox:
 
 ## Overview
 
-**Saturn** is a gas giant composed largely of hydrogen and helium, ranking second in size only to [Jupiter](/article/jupiter). It is the least dense planet in the **Solar System**—its average density is lower than that of liquid water.
+**Saturn** is a gas giant composed largely of hydrogen and helium, ranking second in size only to [Jupiter](./article/jupiter). It is the least dense planet in the **Solar System**—its average density is lower than that of liquid water.
 
 ## The Planetary Ring System
 
