@@ -18,10 +18,12 @@ const slugify = (text: string) =>
   text.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const primaryTopic = article.data.topics[0] || 'General';
 ---
 
 <BaseLayout title={article.data.title} description={article.data.summary}>
   <div class="container article-layout">
+    <!-- Left Sidebar: Sticky Table of Contents -->
     <aside class="toc-sidebar">
       <div class="sticky-box">
         <div class="toc-title">Contents</div>
@@ -38,7 +40,16 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
       </div>
     </aside>
 
+    <!-- Main Encyclopedia Article Body -->
     <article class="wiki-content" id="top">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={`${base}/`}>Home</a>
+        <span class="crumb-sep">›</span>
+        <a href={`${base}/topic/${slugify(primaryTopic)}`}>{primaryTopic}</a>
+        <span class="crumb-sep">›</span>
+        <span class="crumb-current">{article.data.title}</span>
+      </nav>
+
       <header class="article-header">
         <div class="topic-bar">
           {article.data.topics.map((topic) => (
@@ -54,6 +65,7 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
         </div>
       </header>
 
+      <!-- Mobile/Tablet Infobox -->
       {article.data.infobox && (
         <aside class="infobox mobile-infobox">
           <div class="infobox-title">{article.data.title}</div>
@@ -81,6 +93,7 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
       </div>
     </article>
 
+    <!-- Right Sidebar: Sticky Infobox -->
     {article.data.infobox && (
       <aside class="infobox-sidebar">
         <div class="infobox">
@@ -105,25 +118,23 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
       </aside>
     )}
   </div>
-
   <style>
     .article-layout {
       display: grid;
       grid-template-columns: 220px minmax(0, 1fr) 300px;
       gap: 2.5rem;
-      padding-top: 2.5rem;
+      padding-top: 2rem;
       align-items: start;
     }
 
-  .sticky-box {
-  position: sticky;
-  top: 88px;
-  max-height: calc(100vh - 108px);
-  overflow-y: auto;
-  border-right: 1px solid var(--border);
-  padding-right: 1rem;
-}
-
+    .sticky-box {
+      position: sticky;
+      top: 88px;
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      padding-right: 1rem;
+    }
 
     .toc-title {
       font-weight: 700;
@@ -154,6 +165,35 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
     .toc-list a:hover {
       color: var(--accent);
+    }
+
+    /* Breadcrumb Trail */
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+    }
+
+    .breadcrumbs a {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .breadcrumbs a:hover {
+      color: var(--accent);
+    }
+
+    .crumb-sep {
+      opacity: 0.55;
+    }
+
+    .crumb-current {
+      color: var(--text);
+      font-weight: 600;
     }
 
     .article-header {
@@ -238,13 +278,14 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
       border-radius: 4px;
       font-size: 0.9em;
     }
-/* Sticky Right Sidebar on Desktop */
-.infobox-sidebar {
-  position: sticky;
-  top: 88px;
-  max-height: calc(100vh - 108px);
-  overflow-y: auto;
-}
+
+    /* Sticky Right Sidebar on Desktop */
+    .infobox-sidebar {
+      position: sticky;
+      top: 88px;
+      max-height: calc(100vh - 108px);
+      overflow-y: auto;
+    }
 
     .infobox {
       background: var(--bg-subtle);
@@ -326,6 +367,7 @@ const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
     @media (max-width: 768px) {
       .article-layout {
         grid-template-columns: 1fr;
+        padding-top: 1.5rem;
       }
       .toc-sidebar {
         display: none;
