@@ -48,24 +48,38 @@ const previewMap = Object.fromEntries(
     </script>
   </head>
   <body>
-    <header class="navbar">
+      <header class="navbar">
       <div class="container nav-inner">
         <a href={`${base}/`} class="brand">
           <span class="brand-icon">W</span>
           <span class="brand-text">Wiki<strong>Knowledge</strong></span>
         </a>
-        <div class="nav-actions">
-          <a href={`${base}/`} class="nav-link">Explore</a>
-          <a href={`${base}/index-az`} class="nav-link">A–Z Index</a>
-          <a href={`${base}/article/wikiknowledge`} class="nav-link">About</a>
-        <a href={`${base}/contact`} class="nav-link">Contact</a>
+
+        <div class="nav-right">
+          <nav id="nav-menu" class="nav-actions" aria-label="Primary Navigation">
+            <a href={`${base}/`} class="nav-link">Explore</a>
+            <a href={`${base}/index-az`} class="nav-link">A–Z Index</a>
+            <a href={`${base}/article/wikiknowledge`} class="nav-link">About</a>
+            <a href={`${base}/contact`} class="nav-link">Contact</a>
+          </nav>
+
           <button id="theme-toggle" class="theme-btn" aria-label="Cycle theme mode" title="Theme: System">
             <span id="theme-icon">💻</span>
             <span id="theme-label" class="theme-label">System</span>
           </button>
+
+          <button
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
         </div>
       </div>
     </header>
+
 
     <main>
       <slot />
@@ -92,6 +106,14 @@ const previewMap = Object.fromEntries(
         light: { icon: '☀️', label: 'Light' },
         dark: { icon: '🌙', label: 'Dark' },
       };
+      // Mobile Nav Menu Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const navMenu = document.getElementById('nav-menu');
+      menuBtn?.addEventListener('click', () => {
+        const isOpen = navMenu?.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        menuBtn.textContent = isOpen ? '✕' : '☰';
+      });
 
       const toggleBtn = document.getElementById('theme-toggle');
       const themeIcon = document.getElementById('theme-icon');
@@ -275,10 +297,72 @@ body {
         letter-spacing: -0.02em;
       }
 
+         .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
       .nav-actions {
         display: flex;
         align-items: center;
         gap: 1rem;
+      }
+
+      .nav-link {
+        color: var(--text-muted);
+        font-weight: 500;
+        font-size: 0.95rem;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 8px;
+        padding: 0.35rem 0.65rem;
+        font-size: 1.1rem;
+        cursor: pointer;
+      }
+
+      @media (max-width: 720px) {
+        .container {
+          padding: 0 1rem;
+        }
+        .mobile-menu-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .theme-label {
+          display: none;
+        }
+        .nav-actions {
+          display: none;
+          position: absolute;
+          top: 64px;
+          left: 0;
+          right: 0;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          background: var(--bg);
+          border-bottom: 1px solid var(--border);
+          box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+          padding: 0.5rem 1rem;
+        }
+        .nav-actions.open {
+          display: flex;
+        }
+        .nav-actions .nav-link {
+          padding: 0.75rem 0.5rem;
+          border-bottom: 1px solid var(--border);
+          font-size: 1rem;
+        }
+        .nav-actions .nav-link:last-child {
+          border-bottom: none;
+        }
       }
 
       .nav-link {
