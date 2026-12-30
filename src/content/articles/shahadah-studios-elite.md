@@ -53,4 +53,12 @@ Shahadah Studios Elite maintains a streamlined, cloud-native technology stack:
 
 Shahadah Studios Elite continues to expand WikiKnowledge's catalog across science, computing, and interactive media while developing additional static web utilities, custom SVG diagram libraries, and reader-focused educational tools.
 
+---
+
+## Founding Story
+
+**Shahadah Studios Elite** traces its origins back to **2025**, when its founder—known online as **Shahadah_studios**—began learning computer programming through **Khan Academy** at age 10. Starting with foundational web scripting, the young developer built small interactive [JavaScript](/wikiknowledge/article/javascript) games and browser experiments, discovering firsthand how code could turn simple ideas into playable web experiences.
+
+As those early projects grew more ambitious in **2026**, Shahadah_studios discovered modern cloud deployment platforms like **Vercel** alongside static site generators and GitHub workflows. Learning how to publish live, global websites straight from cloud repositories marked a turning point—transforming a solo coding hobby into an official digital studio. With that transition, **Shahadah Studios Elite** was formally established to build fast, open-source platforms like [WikiKnowledge](/wikiknowledge/article/wikiknowledge) for readers and learners everywhere.
+
 > "Great knowledge platforms should stay out of the reader's way—fast, clear, and built to last."
