@@ -8,7 +8,7 @@ infobox:
   caption: "Official crest and monogram of Shahadah Studios Elite"
   facts:
     Abbreviation: "SHS Elite"
-    Founded: "2026"
+    Founded: "2025"
     Industry: "Digital Publishing, Web Software"
     Flagship Project: "WikiKnowledge"
     Core Stack: "Astro, Markdown, GitHub Pages"
